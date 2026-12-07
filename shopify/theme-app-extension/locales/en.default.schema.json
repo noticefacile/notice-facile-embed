@@ -1,0 +1,40 @@
+{
+  "blocks": {
+    "notice": {
+      "name": "Product manual",
+      "settings": {
+        "libelle": {
+          "label": "Link text",
+          "info": "Leave empty for a text in your store language (\"User manual\")."
+        },
+        "source_modele": {
+          "label": "Model reference taken from",
+          "info": "Brand = product vendor (ignored when it is your store name). The exact model is looked up on notice-facile.com; the SKU and the references found in the title are tried too.",
+          "options": {
+            "title": "Product title",
+            "sku": "Variant SKU",
+            "metafield": "Product metafield"
+          }
+        },
+        "metafield_modele": {
+          "label": "Model metafield (namespace.key)"
+        },
+        "marque_fixe": {
+          "label": "Fixed brand (optional)",
+          "info": "Replaces the product vendor, for single-brand stores."
+        },
+        "jeton": {
+          "label": "Token (optional)",
+          "info": "Filled in automatically when the app is installed. Only change it if notice-facile.com asks you to."
+        },
+        "lien_repli": {
+          "label": "Show a search link when no exact manual is found",
+          "info": "Links to the notice-facile.com search for the product brand and model. Turn off to show the block only when the exact manual exists."
+        },
+        "credit": {
+          "label": "Show the credit \"Manuals by Notice Facile\""
+        }
+      }
+    }
+  }
+}

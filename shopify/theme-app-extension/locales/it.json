@@ -1,0 +1,11 @@
+{
+  "blocks": {
+    "notice": {
+      "repli": "Trova il manuale su notice-facile.com",
+      "apercu": "anteprima nell'editor del tema, non visibile ai clienti",
+      "etat_marque": "Marca:",
+      "etat_modele": "Modello:",
+      "etat_recherche": "Ricerca del manuale su notice-facile.com..."
+    }
+  }
+}

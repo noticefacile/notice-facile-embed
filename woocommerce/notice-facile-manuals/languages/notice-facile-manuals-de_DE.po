@@ -1,0 +1,250 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: notice-facile-manuals\n"
+"Language: de_DE\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+"X-Domain: notice-facile-manuals\n"
+
+#. Plugin Name of the plugin
+#: notice-facile-manuals.php
+msgid "Notice Facile Manuals for WooCommerce"
+msgstr ""
+
+#. Plugin URI of the plugin
+#. Author URI of the plugin
+#: notice-facile-manuals.php
+msgid "https://www.notice-facile.com/"
+msgstr ""
+
+#. Description of the plugin
+#: notice-facile-manuals.php
+msgid "Adds a \"User manual\" link to your product pages, pointing to the free manual of the exact model on notice-facile.com. Nothing is shown when no manual exists."
+msgstr "Fügt Ihren Produktseiten einen Link „Bedienungsanleitung“ zur kostenlosen Anleitung des genauen Modells auf notice-facile.com hinzu. Gibt es keine Anleitung, wird nichts angezeigt."
+
+#. Author of the plugin
+#: notice-facile-manuals.php
+msgid "Notice Facile"
+msgstr ""
+
+#: includes/class-nfm-admin.php:65
+#: includes/class-nfm-admin.php:182
+msgid "Notice Facile manuals"
+msgstr "Notice Facile Anleitungen"
+
+#: includes/class-nfm-admin.php:66
+msgid "Product manuals"
+msgstr "Produktanleitungen"
+
+#: includes/class-nfm-admin.php:80
+#: includes/class-nfm-admin.php:196
+msgid "Settings"
+msgstr "Einstellungen"
+
+#: includes/class-nfm-admin.php:104
+#: includes/class-nfm-admin.php:156
+msgid "You are not allowed to do this."
+msgstr "Sie dürfen diese Aktion nicht ausführen."
+
+#: includes/class-nfm-admin.php:114
+msgid "Please accept that your shop address and contact email are sent to notice-facile.com."
+msgstr "Bitte stimmen Sie zu, dass die Adresse Ihres Shops und Ihre Kontakt-E-Mail an notice-facile.com gesendet werden."
+
+#: includes/class-nfm-admin.php:116
+msgid "Please enter the address of your shop and a valid email address."
+msgstr "Bitte geben Sie die Adresse Ihres Shops und eine gültige E-Mail-Adresse ein."
+
+#: includes/class-nfm-admin.php:138
+msgid "Your token has been created and saved. Manual links will now appear on your product pages."
+msgstr "Ihr Token wurde erstellt und gespeichert. Links zu Anleitungen erscheinen jetzt auf Ihren Produktseiten."
+
+#: includes/class-nfm-admin.php:143
+msgid "notice-facile.com could not be reached. Please try again in a few minutes."
+msgstr "notice-facile.com ist nicht erreichbar. Bitte versuchen Sie es in einigen Minuten erneut."
+
+#: includes/class-nfm-admin.php:164
+msgid "Cache cleared: manuals will be looked up again on the next visit of each product page."
+msgstr "Cache geleert: Die Anleitungen werden beim nächsten Aufruf jeder Produktseite neu gesucht."
+
+#: includes/class-nfm-admin.php:197
+msgid "Coverage"
+msgstr "Abdeckung"
+
+#: includes/class-nfm-admin.php:247
+msgid "This plugin adds to each product page a link to the free user manual of the same model on notice-facile.com, when it exists. Products without a manual show nothing."
+msgstr "Dieses Plugin fügt jeder Produktseite einen Link zur kostenlosen Bedienungsanleitung desselben Modells auf notice-facile.com hinzu, sofern vorhanden. Produkte ohne Anleitung zeigen nichts an."
+
+#: includes/class-nfm-admin.php:251
+msgid "1. Get your free token"
+msgstr "1. Kostenloses Token anfordern"
+
+#: includes/class-nfm-admin.php:252
+msgid "The token identifies your shop. Clicking the button sends the address of your shop and the email below to notice-facile.com, which creates your token. Nothing is sent before you click."
+msgstr "Das Token identifiziert Ihren Shop. Die Schaltfläche sendet die Adresse Ihres Shops und die untenstehende E-Mail an notice-facile.com, das Ihr Token erstellt. Vor Ihrem Klick wird nichts gesendet."
+
+#: includes/class-nfm-admin.php:256
+msgid "Shop address"
+msgstr "Shop-Adresse"
+
+#: includes/class-nfm-admin.php:258
+msgid "Contact email"
+msgstr "Kontakt-E-Mail"
+
+#. translators: 1: terms URL, 2: privacy policy URL.
+#: includes/class-nfm-admin.php:263
+#, php-format
+msgid "I agree that this information is sent to notice-facile.com (<a href=\"%1$s\" target=\"_blank\">terms of use</a>, <a href=\"%2$s\" target=\"_blank\">privacy policy</a>)."
+msgstr "Ich bin einverstanden, dass diese Angaben an notice-facile.com gesendet werden (<a href=\"%1$s\" target=\"_blank\">Nutzungsbedingungen</a>, <a href=\"%2$s\" target=\"_blank\">Datenschutzerklärung</a>)."
+
+#: includes/class-nfm-admin.php:268
+msgid "Get my token"
+msgstr "Mein Token anfordern"
+
+#: includes/class-nfm-admin.php:270
+msgid "2. Settings"
+msgstr "2. Einstellungen"
+
+#: includes/class-nfm-admin.php:277
+msgid "Token"
+msgstr "Token"
+
+#: includes/class-nfm-admin.php:279
+msgid "8 letters or digits. Leave empty to disable the links."
+msgstr "8 Buchstaben oder Ziffern. Leer lassen, um die Links zu deaktivieren."
+
+#: includes/class-nfm-admin.php:281
+msgid "Brand"
+msgstr "Marke"
+
+#: includes/class-nfm-admin.php:283
+#: includes/class-nfm-admin.php:293
+msgid "Attribute:"
+msgstr "Attribut:"
+
+#: includes/class-nfm-admin.php:285
+#: includes/class-nfm-admin.php:295
+msgid "Custom field key:"
+msgstr "Schlüssel des benutzerdefinierten Feldes:"
+
+#: includes/class-nfm-admin.php:287
+msgid "Fixed brand:"
+msgstr "Feste Marke:"
+
+#: includes/class-nfm-admin.php:289
+msgid "Only the field matching the chosen source is used. Common attributes: pa_brand, pa_marque."
+msgstr "Nur das Feld der gewählten Quelle wird verwendet. Übliche Attribute: pa_brand, pa_marke."
+
+#: includes/class-nfm-admin.php:291
+msgid "Model"
+msgstr "Modell"
+
+#: includes/class-nfm-admin.php:297
+msgid "Manuals are found by model reference (for example \"GSB 18V-55\"). Choose the field that holds the manufacturer model reference rather than your own internal code."
+msgstr "Anleitungen werden über die Modellbezeichnung gefunden (zum Beispiel „GSB 18V-55“). Wählen Sie das Feld mit der Modellbezeichnung des Herstellers, nicht Ihren internen Code."
+
+#: includes/class-nfm-admin.php:299
+msgid "Placement"
+msgstr "Platzierung"
+
+#: includes/class-nfm-admin.php:303
+msgid "Label"
+msgstr "Beschriftung"
+
+#: includes/class-nfm-admin.php:304
+#: includes/class-nfm-settings.php:130
+msgid "User manual"
+msgstr "Bedienungsanleitung"
+
+#: includes/class-nfm-admin.php:307
+msgid "Language of the manuals"
+msgstr "Sprache der Anleitungen"
+
+#: includes/class-nfm-admin.php:315
+msgid "Cache"
+msgstr "Cache"
+
+#: includes/class-nfm-admin.php:316
+msgid "Each product is looked up once, then kept for 7 days (1 day when no manual was found)."
+msgstr "Jedes Produkt wird einmal gesucht und dann 7 Tage gespeichert (1 Tag, wenn keine Anleitung gefunden wurde)."
+
+#: includes/class-nfm-admin.php:320
+msgid "Clear the cache"
+msgstr "Cache leeren"
+
+#: includes/class-nfm-admin.php:329
+msgid "The coverage dashboard shows how many of your products have a manual on notice-facile.com, and lists those that do not, so you can ask for them to be added."
+msgstr "Das Abdeckungs-Dashboard zeigt, wie viele Ihrer Produkte eine Anleitung auf notice-facile.com haben, und listet die übrigen auf, damit Sie deren Aufnahme anfragen können."
+
+#: includes/class-nfm-admin.php:331
+msgid "Get your token in the Settings tab first."
+msgstr "Fordern Sie zuerst Ihr Token im Tab Einstellungen an."
+
+#: includes/class-nfm-admin.php:337
+msgid "Open my coverage dashboard"
+msgstr "Mein Abdeckungs-Dashboard öffnen"
+
+#: includes/class-nfm-admin.php:339
+msgid "Products appear in the dashboard after their page has been visited at least once."
+msgstr "Produkte erscheinen im Dashboard, nachdem ihre Seite mindestens einmal aufgerufen wurde."
+
+#. translators: %s: label, for example "User manual".
+#: includes/class-nfm-frontend.php:120
+#, php-format
+msgctxt "label before the link"
+msgid "%s:"
+msgstr "%s:"
+
+#: includes/class-nfm-settings.php:58
+msgid "Brands (product_brand taxonomy)"
+msgstr "Marken (Taxonomie product_brand)"
+
+#: includes/class-nfm-settings.php:59
+#: includes/class-nfm-settings.php:66
+msgid "Product attribute"
+msgstr "Produktattribut"
+
+#: includes/class-nfm-settings.php:60
+msgid "Custom field"
+msgstr "Benutzerdefiniertes Feld"
+
+#: includes/class-nfm-settings.php:61
+msgid "Same brand for every product"
+msgstr "Gleiche Marke für alle Produkte"
+
+#: includes/class-nfm-settings.php:62
+msgid "None (the model field already contains the brand)"
+msgstr "Keine (das Modellfeld enthält bereits die Marke)"
+
+#: includes/class-nfm-settings.php:65
+msgid "SKU"
+msgstr "Artikelnummer (SKU)"
+
+#: includes/class-nfm-settings.php:67
+msgid "Custom field (for example an MPN field)"
+msgstr "Benutzerdefiniertes Feld (zum Beispiel ein MPN-Feld)"
+
+#: includes/class-nfm-settings.php:68
+msgid "Product title"
+msgstr "Produkttitel"
+
+#: includes/class-nfm-settings.php:71
+msgid "\"User manual\" tab"
+msgstr "Tab „Bedienungsanleitung“"
+
+#: includes/class-nfm-settings.php:72
+msgid "Below the short description"
+msgstr "Unter der Kurzbeschreibung"
+
+#: includes/class-nfm-settings.php:73
+msgid "Only where I place the [notice_facile_manual] shortcode"
+msgstr "Nur dort, wo ich den Shortcode [notice_facile_manual] einfüge"
+
+#: includes/class-nfm-settings.php:76
+msgid "Same as the site language"
+msgstr "Wie die Sprache der Website"
+
+#: includes/class-nfm-settings.php:104
+msgid "The token must contain 8 letters or digits."
+msgstr "Das Token muss aus 8 Buchstaben oder Ziffern bestehen."

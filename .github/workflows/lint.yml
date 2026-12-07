@@ -1,0 +1,32 @@
+name: lint
+on: [push, pull_request]
+jobs:
+  js:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 20 }
+      - run: npx --yes eslint@8 --no-eslintrc -c .eslintrc.json widget/nf-embed.js shopify/theme-app-extension/assets/notice-facile.js
+      - run: node --check widget/nf-embed.js
+      - name: JSON files are valid
+        run: for f in shopify/theme-app-extension/locales/*.json widget/package.json; do node -e "JSON.parse(require('fs').readFileSync('$f','utf8'))" || exit 1; done
+  php:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: shivammathur/setup-php@v2
+        with: { php-version: '8.2', tools: 'phpcs' }
+      - name: PHP syntax
+        run: find woocommerce -name '*.php' -print0 | xargs -0 -n1 php -l
+      - name: WordPress coding standards
+        run: |
+          composer global config --no-plugins allow-plugins.dealerdirect/phpcodesniffer-composer-installer true
+          composer global require --dev wp-coding-standards/wpcs:^3 dealerdirect/phpcodesniffer-composer-installer
+          phpcs --standard=WordPress-Extra --extensions=php --ignore=languages woocommerce/notice-facile-manuals || true
+  secrets:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: No obvious secrets or internal paths
+        run: "! grep -rnIE '(/home/debian|/var/www|/mnt/|BEGIN (RSA|PRIVATE)|shpat_|shpss_|client_secret)' --exclude-dir=.git --exclude-dir=.github ."

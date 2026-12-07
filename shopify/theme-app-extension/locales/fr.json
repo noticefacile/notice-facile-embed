@@ -1,0 +1,12 @@
+{
+  "blocks": {
+    "notice": {
+      "repli": "Trouver la notice sur notice-facile.com",
+      "apercu": "aperçu dans l'éditeur de thème, invisible pour les clients",
+      "etat_marque": "Marque :",
+      "etat_modele": "Modèle :",
+      "etat_recherche": "Recherche de la notice sur notice-facile.com...",
+      "credit": "Notices fournies par"
+    }
+  }
+}

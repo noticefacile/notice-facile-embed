@@ -1,0 +1,30 @@
+{%- comment -%}
+  notice-facile.liquid : link to the free user manual of the product (notice-facile.com).
+  Install: see shopify/README.md. Render it in your product template or section:
+      {% render 'notice-facile', token: 'YOUR_TOKEN' %}
+  Optional: brand: 'Bosch', model: product.metafields.custom.model, credit: false
+  Nothing is shown when no manual exists. A small visible credit "Manuals by Notice Facile" is added by the script.
+{%- endcomment -%}
+{%- liquid
+  assign nf_brand = brand | default: product.vendor | strip
+  if nf_brand == shop.name
+    assign nf_brand = ''
+  endif
+  assign nf_model = model | default: product.selected_or_first_available_variant.sku | default: product.title | strip
+  if nf_brand != blank
+    assign nf_ref = nf_brand | append: ' ' | append: nf_model
+  else
+    assign nf_ref = nf_model
+  endif
+  assign nf_lang = request.locale.iso_code | slice: 0, 2
+-%}
+{%- if token != blank and nf_ref != blank -%}
+  <p class="nf-embed" data-nf-ref="{{ nf_ref | escape }}" data-nf-label="User manual: "></p>
+  <script
+    src="https://cdn.jsdelivr.net/npm/notice-facile-embed@1/nf-embed.js"
+    data-nf-token="{{ token | escape }}"
+    data-nf-lang="{{ nf_lang }}"
+    {% if credit == false %}data-nf-credit="off"{% endif %}
+    defer
+  ></script>
+{%- endif -%}

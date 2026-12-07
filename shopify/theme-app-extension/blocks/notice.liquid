@@ -1,0 +1,164 @@
+{%- comment -%}
+  Notice Facile : lien vers la notice du produit sur notice-facile.com.
+  23/11/2026 (refus 5.1.2 : « le bloc ne s'affiche ni dans l'éditeur ni sur la boutique ») :
+  - le bloc s'affiche TOUJOURS : lien exact vers la notice si notice-facile.com a le modèle, sinon lien de
+    repli vers la recherche notice-facile.com (marque + modèle), désactivable dans les réglages ;
+  - le jeton ne dépend plus de l'ouverture de la page de l'appli : sans métachamp, le script le demande
+    au serveur par le domaine myshopify de la boutique (/shopify-app/jeton.php) ;
+  - dans l'éditeur de thème, un encadré d'aperçu dit ce que le bloc a lu et trouvé.
+  Le lien de repli est écrit dans le HTML : il s'affiche même si le script ne s'exécute pas.
+{%- endcomment -%}
+{%- liquid
+  assign jeton = block.settings.jeton | strip
+  if jeton == blank
+    assign jeton = app.metafields.notice_facile.jeton.value
+  endif
+
+  comment
+    Fournisseur = marque, sauf quand il vaut le nom de la boutique (valeur par défaut de Shopify).
+  endcomment
+  assign marque = product.vendor | strip
+  if marque == shop.name
+    assign marque = ''
+  endif
+  if block.settings.marque_fixe != blank
+    assign marque = block.settings.marque_fixe | strip
+  endif
+
+  assign sku = product.selected_or_first_available_variant.sku | strip
+  assign champ = ''
+  assign cle = block.settings.metafield_modele | strip | split: '.'
+  if cle.size == 2
+    assign champ = product.metafields[cle[0]][cle[1]].value | strip
+  endif
+
+  case block.settings.source_modele
+    when 'sku'
+      assign modele = sku
+    when 'metafield'
+      assign modele = champ
+    else
+      assign modele = product.title
+  endcase
+  if modele == blank
+    assign modele = product.title
+  endif
+
+  assign langue = request.locale.iso_code | slice: 0, 2
+  if marque != blank
+    assign recherche = marque | append: ' ' | append: modele
+  else
+    assign recherche = modele
+  endif
+  assign q = recherche | strip | url_encode
+  assign url_repli = 'https://www.notice-facile.com/s.php?lang=' | append: langue | append: '&search=' | append: q
+-%}
+{%- if product -%}
+  <div
+    class="nf-notice"
+    data-nf-token="{{ jeton | escape }}"
+    data-nf-shop="{{ shop.permanent_domain | escape }}"
+    data-nf-brand="{{ marque | escape }}"
+    data-nf-model="{{ modele | escape }}"
+    data-nf-title="{{ product.title | escape }}"
+    data-nf-sku="{{ sku | escape }}"
+    data-nf-source="{{ block.settings.source_modele | escape }}"
+    data-nf-lang="{{ langue }}"
+    data-nf-label="{{ block.settings.libelle | escape }}"
+    data-nf-fallback="{% if block.settings.lien_repli %}1{% endif %}"
+    data-nf-editor="{% if request.design_mode %}1{% endif %}"
+    {% unless block.settings.lien_repli or request.design_mode %}hidden{% endunless %}
+    {{ block.shopify_attributes }}
+  >
+    {%- if block.settings.lien_repli or request.design_mode -%}
+      <a class="nf-notice__lien" href="{{ url_repli }}" target="_blank" rel="nofollow noopener">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M6 2h9l5 5v13a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2zm8 1.5V8h4.5L14 3.5zM8 12v1.6h8V12H8zm0 3.4V17h8v-1.6H8zm0-6.8v1.6h4V8.6H8z"/></svg>
+        <span>{{ 'blocks.notice.repli' | t }}</span>
+      </a>
+    {%- endif -%}
+    {%- if request.design_mode -%}
+      <div class="nf-notice__etat">
+        <strong>Notice Facile</strong> ({{ 'blocks.notice.apercu' | t }})<br>
+        {{ 'blocks.notice.etat_marque' | t }} {% if marque != blank %}{{ marque | escape }}{% else %}?{% endif %}<br>
+        {{ 'blocks.notice.etat_modele' | t }} {{ modele | escape }}{% if sku != blank %} (SKU {{ sku | escape }}){% endif %}<br>
+        <span class="nf-notice__resultat">{{ 'blocks.notice.etat_recherche' | t }}</span>
+      </div>
+    {%- endif -%}
+    {%- if block.settings.credit -%}
+      <small class="nf-notice__credit">{{ 'blocks.notice.credit' | t }} <a href="https://www.notice-facile.com/" target="_blank" rel="nofollow noopener">Notice Facile</a></small>
+    {%- endif -%}
+  </div>
+  <script src="{{ 'notice-facile.js' | asset_url }}" defer></script>
+  {%- comment -%} Allure de lien dans tous les thèmes, couleurs et police du thème conservées. {%- endcomment -%}
+  <style>
+    .nf-notice { margin: 0.75rem 0; }
+    .nf-notice[hidden] { display: none; }
+    .nf-notice__lien { display: inline-flex; align-items: center; gap: 0.45em; color: inherit;
+      text-decoration: underline; text-underline-offset: 0.2em; }
+    .nf-notice__lien:hover { text-decoration-thickness: 2px; }
+    .nf-notice__lien svg { width: 1.1em; height: 1.1em; flex: none; }
+    .nf-notice__credit { display: block; font-size: 0.8em; opacity: 0.8; }
+    .nf-notice__credit a { color: inherit; }
+    .nf-notice__etat { margin-top: 0.5rem; padding: 0.6rem 0.8rem; border: 1px dashed currentColor;
+      border-radius: 6px; font-size: 0.85em; line-height: 1.5; opacity: 0.85; }
+  </style>
+{%- endif -%}
+
+{% schema %}
+{
+  "name": "t:blocks.notice.name",
+  "target": "section",
+  "enabled_on": { "templates": ["product"] },
+  "settings": [
+    {
+      "type": "text",
+      "id": "libelle",
+      "label": "t:blocks.notice.settings.libelle.label",
+      "info": "t:blocks.notice.settings.libelle.info"
+    },
+    {
+      "type": "select",
+      "id": "source_modele",
+      "label": "t:blocks.notice.settings.source_modele.label",
+      "options": [
+        { "value": "title", "label": "t:blocks.notice.settings.source_modele.options.title" },
+        { "value": "sku", "label": "t:blocks.notice.settings.source_modele.options.sku" },
+        { "value": "metafield", "label": "t:blocks.notice.settings.source_modele.options.metafield" }
+      ],
+      "default": "title",
+      "info": "t:blocks.notice.settings.source_modele.info"
+    },
+    {
+      "type": "text",
+      "id": "metafield_modele",
+      "label": "t:blocks.notice.settings.metafield_modele.label",
+      "placeholder": "custom.modele"
+    },
+    {
+      "type": "text",
+      "id": "marque_fixe",
+      "label": "t:blocks.notice.settings.marque_fixe.label",
+      "info": "t:blocks.notice.settings.marque_fixe.info"
+    },
+    {
+      "type": "checkbox",
+      "id": "lien_repli",
+      "label": "t:blocks.notice.settings.lien_repli.label",
+      "info": "t:blocks.notice.settings.lien_repli.info",
+      "default": false
+    },
+    {
+      "type": "checkbox",
+      "id": "credit",
+      "label": "t:blocks.notice.settings.credit.label",
+      "default": true
+    },
+    {
+      "type": "text",
+      "id": "jeton",
+      "label": "t:blocks.notice.settings.jeton.label",
+      "info": "t:blocks.notice.settings.jeton.info"
+    }
+  ]
+}
+{% endschema %}

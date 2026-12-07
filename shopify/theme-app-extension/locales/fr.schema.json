@@ -1,0 +1,40 @@
+{
+  "blocks": {
+    "notice": {
+      "name": "Notice du produit",
+      "settings": {
+        "libelle": {
+          "label": "Texte du lien",
+          "info": "Laissez vide pour un texte dans la langue de votre boutique (« Notice et mode d'emploi »)."
+        },
+        "source_modele": {
+          "label": "Référence du modèle prise dans",
+          "info": "Marque = fournisseur du produit (ignoré s'il vaut le nom de la boutique). Le modèle exact est cherché sur notice-facile.com ; le SKU et les références trouvées dans le titre sont aussi essayés.",
+          "options": {
+            "title": "Titre du produit",
+            "sku": "SKU de la variante",
+            "metafield": "Métachamp du produit"
+          }
+        },
+        "metafield_modele": {
+          "label": "Métachamp du modèle (espace.clé)"
+        },
+        "marque_fixe": {
+          "label": "Marque fixe (facultatif)",
+          "info": "Remplace le fournisseur du produit, pour les boutiques d'une seule marque."
+        },
+        "jeton": {
+          "label": "Jeton (facultatif)",
+          "info": "Rempli automatiquement à l'installation de l'appli. Ne le changez que si notice-facile.com vous le demande."
+        },
+        "lien_repli": {
+          "label": "Afficher un lien de recherche quand la notice exacte n'est pas trouvée",
+          "info": "Renvoie vers la recherche notice-facile.com avec la marque et le modèle du produit. Décochez pour n'afficher le bloc que si la notice exacte existe."
+        },
+        "credit": {
+          "label": "Afficher le crédit « Notices fournies par Notice Facile »"
+        }
+      }
+    }
+  }
+}

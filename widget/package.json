@@ -1,0 +1,21 @@
+{
+  "name": "notice-facile-embed",
+  "version": "1.1.0",
+  "description": "Add a link to the free user manual of each product on your product pages (notice-facile.com). Tiny, async, no dependency, no tracking.",
+  "main": "nf-embed.js",
+  "browser": "nf-embed.js",
+  "files": ["nf-embed.js", "example.html", "README.md", "LICENSE"],
+  "keywords": [
+    "user-manual", "product-manual", "instruction-manual", "owner-manual", "manuals", "product-page",
+    "ecommerce", "woocommerce", "shopify", "widget", "embed", "notice-facile", "pdf-manual", "i18n"
+  ],
+  "homepage": "https://www.notice-facile.com/integration-notices.html",
+  "bugs": { "email": "valentin@notice-facile.com" },
+  "repository": { "type": "git", "url": "git+https://github.com/notice-facile/notice-facile-embed.git", "directory": "widget" },
+  "author": "Notice Facile <valentin@notice-facile.com> (https://www.notice-facile.com/)",
+  "license": "MIT",
+  "sideEffects": true,
+  "scripts": {
+    "lint": "eslint nf-embed.js"
+  }
+}
