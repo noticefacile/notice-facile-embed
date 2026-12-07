@@ -43,7 +43,7 @@ Options: `data-nf-lang="de"` on the script (default: the `lang` attribute of the
 
 ## Links and credit
 
-The widget adds two links, both visible, both `rel="nofollow noopener"`: the link to the manual (its text is the manual title, for example "Bosch GSB 18V-55 instruction manual") and a small credit "Manuals by Notice Facile" (brand name only, no keywords). No hidden link, no link injected outside the element you placed. The credit can be turned off (`data-nf-credit="off"`; WooCommerce: it is opt-in and off by default, as wordpress.org requires). Links to the manual open the manual page on notice-facile.com without advertising for your visitors; the link carries a `?p=` parameter that identifies the shop that sent the visit.
+The widget adds two links, both visible, both `rel="nofollow noopener"`: the link to the manual (its text is the manual title, for example "Bosch GSB 18V-55 instruction manual") and a small credit "Manuals by Notice Facile" (brand name only, no keywords). No hidden link, no link injected outside the element you placed. The credit can be turned off (`data-nf-credit="off"`; WooCommerce and Shopify: it is opt-in and off by default). Links to the manual open the manual page on notice-facile.com without advertising for your visitors; the link carries a `?p=` parameter that identifies the shop that sent the visit.
 
 ## FAQ
 
@@ -54,7 +54,7 @@ Widget and Shopify: the visitor's browser requests `https://www.notice-facile.co
 The widget is about 3 KB, has no dependency, loads with `defer`, makes one small cached request per product (24 h browser cache) and fails silently: it can never block or break your page. The WooCommerce plugin adds no script at all: the link is in the HTML, the result is cached 7 days (1 day when no manual, 1 hour on error).
 
 **Languages?**
-The manual is looked up in the page language (`lang` attribute, or `data-nf-lang`; WooCommerce: site language or a setting). Supported manual languages: fr, en, de, es, it, nl, pt, pl (more are added over time). The plugin interface is translated into fr, de, es, it, nl. Nothing is shown if no manual exists in that language.
+The manual is looked up in the page language (`lang` attribute, or `data-nf-lang`; WooCommerce: site language or a setting). Supported manual languages: fr, en, de, es, it, nl, pt, pl (more are added over time). The plugin interface is translated on translate.wordpress.org. Nothing is shown if no manual exists in that language.
 
 **Is it free? Any ads?**
 Free, no ads shown to your visitors, no monetization of your traffic.
