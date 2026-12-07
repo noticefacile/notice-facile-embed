@@ -18,7 +18,7 @@ Publish: `cd widget && npm publish --access public` (requires npm login by the o
 
 ## Announcement text (short)
 
-> notice-facile-embed is open source: a tiny script, a WooCommerce plugin and a Shopify snippet that add a link to the free user manual of each product on your product pages. Free, no sign-up beyond a token, no ads and no tracking of your visitors, nothing shown when no manual exists. Manuals in 8+ languages. MIT / GPLv2+. https://github.com/notice-facile/notice-facile-embed
+> notice-facile-embed is open source: a tiny script, a WooCommerce plugin and a Shopify snippet that add a link to the free user manual of each product on your product pages. Free, no sign-up beyond a token, no ads and no tracking of your visitors, nothing shown when no manual exists. Manuals in 8+ languages. MIT / GPLv2+. https://github.com/noticefacile/notice-facile-embed
 
 French version:
 > notice-facile-embed est open source : un script minuscule, une extension WooCommerce et un snippet Shopify qui ajoutent sur vos fiches produits un lien vers la notice gratuite du modèle. Gratuit, sans publicité, aucun suivi de vos visiteurs, rien ne s'affiche si la notice n'existe pas.

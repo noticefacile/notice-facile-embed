@@ -11,7 +11,7 @@
   ],
   "homepage": "https://www.notice-facile.com/integration-notices.html",
   "bugs": { "email": "valentin@notice-facile.com" },
-  "repository": { "type": "git", "url": "git+https://github.com/notice-facile/notice-facile-embed.git", "directory": "widget" },
+  "repository": { "type": "git", "url": "git+https://github.com/noticefacile/notice-facile-embed.git", "directory": "widget" },
   "author": "Notice Facile <valentin@notice-facile.com> (https://www.notice-facile.com/)",
   "license": "MIT",
   "sideEffects": true,
