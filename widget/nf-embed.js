@@ -1,74 +1,44 @@
-/*! notice-facile-embed 1.1.0 | MIT | https://github.com/notice-facile/notice-facile-embed
- *
- * Adds a link to the free user manual of a product (hosted on notice-facile.com) on your product pages.
- *
- *   <script src="nf-embed.js" data-nf-token="YOUR_TOKEN" defer></script>
- *   <span data-nf-ref="Bosch GSB 18V-55"></span>
- *
- * For every [data-nf-ref] element the script asks notice-facile.com whether a manual exists for this model in
- * the page language. If so, it inserts a visible link plus a small visible credit "Manuals by Notice Facile"
- * (brand name only, both links rel="nofollow noopener"). If not, nothing is shown. Errors are silent.
- *
- * Script attributes: data-nf-token (required), data-nf-lang (force the language), data-nf-credit="off" (hide the credit).
- * Element attributes: data-nf-ref (brand + model, required), data-nf-label (text before the manual title).
- */
+/*! notice-facile.com — script d'integration des notices (13/11/2026).
+ * Pose sur une fiche produit :
+ *   <script src="https://www.notice-facile.com/nf-embed.js" data-nf-token="VOTRE_JETON"></script>
+ *   <span data-nf-ref="MARQUE MODELE"></span>   (la ou on veut le lien ; data-nf-label optionnel)
+ * Pour chaque element [data-nf-ref], on cherche la notice du modele et, si elle existe dans la langue de la page,
+ * on injecte un lien vers notice-facile (sans publicite pour le visiteur). Lien en rel="nofollow" : c'est un lien
+ * de widget, on respecte les consignes des moteurs (pas d'ancre optimisee imposee a grande echelle). */
 (function () {
-  'use strict';
-  var script = document.currentScript;
-  var token = (script && script.getAttribute('data-nf-token')) || window.NF_EMBED_TOKEN || '';
+  var s = document.currentScript;
+  var token = (s && s.getAttribute('data-nf-token')) || window.NF_EMBED_TOKEN || '';
   if (!token) { return; }
-
-  var BASE = 'https://www.notice-facile.com';
-  // Language: explicit data-nf-lang on the script, else the lang attribute of the page, else English.
-  var lang = (
-    (script && script.getAttribute('data-nf-lang')) ||
-    (document.documentElement.getAttribute('lang') || '').slice(0, 2) ||
-    'en'
-  ).toLowerCase();
-  var showCredit = !(script && script.getAttribute('data-nf-credit') === 'off');
-
-  function isNfUrl(u) {
-    return typeof u === 'string' && u.indexOf(BASE + '/') === 0;
-  }
-
-  function link(href, text, className) {
-    var a = document.createElement('a');
-    a.href = href;
-    a.target = '_blank';
-    a.rel = 'nofollow noopener';
-    a.className = className;
-    a.textContent = text;
-    return a;
-  }
+  var base = 'https://www.notice-facile.com';
+  // 07/12/2026 : data-nf-lang (posé par le partenaire) prime sur la langue de la page, comme promis sur
+  // /integration-notices.html ; à défaut, langue de la page, puis français.
+  var lang = ((s && s.getAttribute('data-nf-lang'))
+             || (document.documentElement.getAttribute('lang') || '').slice(0, 2) || 'fr').toLowerCase();
 
   function inject(el) {
     var ref = el.getAttribute('data-nf-ref');
     if (!ref || el.getAttribute('data-nf-done')) { return; }
     el.setAttribute('data-nf-done', '1');
-    var url = BASE + '/embed_match.php?token=' + encodeURIComponent(token) +
-      '&lang=' + encodeURIComponent(lang) + '&ref=' + encodeURIComponent(ref);
-    fetch(url, { credentials: 'omit' })
-      .then(function (r) { return r.ok ? r.json() : null; })
-      .then(function (d) {
-        if (!d || !d.found || !isNfUrl(d.url)) { return; }
-        var label = el.getAttribute('data-nf-label');
-        el.appendChild(link(d.url, (label !== null ? label : 'Manual: ') + (d.title || ''), 'nf-embed-link'));
-        if (showCredit) {
-          var small = document.createElement('small');
-          small.className = 'nf-embed-credit';
-          small.appendChild(document.createTextNode(' · Manuals by '));
-          small.appendChild(link(BASE + '/', 'Notice Facile', 'nf-embed-credit-link'));
-          el.appendChild(small);
-        }
-      })
-      .catch(function () { /* silent: never break the host page */ });
+    var u = base + '/embed_match.php?token=' + encodeURIComponent(token)
+          + '&lang=' + encodeURIComponent(lang) + '&ref=' + encodeURIComponent(ref);
+    // Sans cookies ; lien posé seulement s'il pointe bien vers notice-facile.com (07/12/2026).
+    fetch(u, { credentials: 'omit' }).then(function (r) { return r.ok ? r.json() : null; }).then(function (d) {
+      if (!d || !d.found || typeof d.url !== 'string' || d.url.indexOf(base + '/') !== 0) { return; }
+      var a = document.createElement('a');
+      a.href = d.url;
+      a.target = '_blank';
+      a.rel = 'nofollow noopener';
+      a.className = 'nf-embed-link';
+      var label = el.getAttribute('data-nf-label');
+      a.textContent = (label !== null ? label : 'Notice : ') + (d.title || '');
+      el.appendChild(a);
+    }).catch(function () { /* silencieux : ne jamais casser la page du partenaire */ });
   }
 
   function run() {
     var nodes = document.querySelectorAll('[data-nf-ref]');
     for (var i = 0; i < nodes.length; i++) { inject(nodes[i]); }
   }
-
   if (document.readyState === 'loading') {
     document.addEventListener('DOMContentLoaded', run);
   } else {

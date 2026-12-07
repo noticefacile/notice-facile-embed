@@ -5,7 +5,7 @@ Show a link to the **free user manual** of each product on your product pages. M
 ```
  Bosch GSB 18V-55
  Cordless combi drill ...
- User manual: Bosch GSB 18V-55 instruction manual  .  Manuals by Notice Facile
+ Notice : Bosch GSB 18V-55 instruction manual
 ```
 
 | Folder | What | License |
@@ -28,7 +28,7 @@ You need a free **token** that identifies your shop (no account, no subscription
 <span data-nf-ref="Bosch GSB 18V-55"></span>
 ```
 
-Options: `data-nf-lang="de"` on the script (default: the `lang` attribute of the page), `data-nf-credit="off"` on the script (hides the credit line), `data-nf-label="Mode d'emploi : "` on the element. A full page is in [`widget/example.html`](widget/example.html).
+Options: `data-nf-lang="de"` on the script (takes priority over the `lang` attribute of the page; default `fr`), `data-nf-label="User manual: "` on the element (default label: "Notice : "). A full page is in [`widget/example.html`](widget/example.html).
 
 ### WooCommerce
 
@@ -41,9 +41,9 @@ Options: `data-nf-lang="de"` on the script (default: the `lang` attribute of the
 * Snippet (2 minutes): copy [`shopify/snippet/notice-facile.liquid`](shopify/snippet/notice-facile.liquid) into your theme and add `{% render 'notice-facile', token: 'YOUR_TOKEN' %}` to your product template.
 * App block: see [`shopify/README.md`](shopify/README.md).
 
-## Links and credit
+## Links
 
-The widget adds two links, both visible, both `rel="nofollow noopener"`: the link to the manual (its text is the manual title, for example "Bosch GSB 18V-55 instruction manual") and a small credit "Manuals by Notice Facile" (brand name only, no keywords). No hidden link, no link injected outside the element you placed. The credit can be turned off (`data-nf-credit="off"`; WooCommerce and Shopify: it is opt-in and off by default). Links to the manual open the manual page on notice-facile.com without advertising for your visitors; the link carries a `?p=` parameter that identifies the shop that sent the visit.
+The widget adds one visible link to the manual (its text is the manual title, for example "Bosch GSB 18V-55 instruction manual"), with `rel="nofollow noopener"`, only inside the element you placed and only when the API returns a notice-facile.com URL. No hidden link, no credit link. The WooCommerce plugin and the Shopify app offer an optional credit, off by default. Links to the manual open the manual page on notice-facile.com without advertising for your visitors; the link carries a `?p=` parameter that identifies the shop that sent the visit.
 
 ## FAQ
 
